@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Error - Car Price Predictor</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .container {
+            max-width: 600px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+            text-align: center;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            color: white;
+            padding: 30px;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .error-container {
+            padding: 40px;
+        }
+        
+        .error-icon {
+            font-size: 4em;
+            margin-bottom: 20px;
+        }
+        
+        .error-message {
+            background: #f8f9fa;
+            border-left: 4px solid #e74c3c;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+            text-align: left;
+        }
+        
+        .error-message h3 {
+            color: #e74c3c;
+            margin-bottom: 10px;
+        }
+        
+        .error-message p {
+            color: #555;
+            line-height: 1.6;
+        }
+        
+        .suggestions {
+            background: #e8f4fd;
+            border-left: 4px solid #3498db;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+            text-align: left;
+        }
+        
+        .suggestions h3 {
+            color: #3498db;
+            margin-bottom: 15px;
+        }
+        
+        .suggestions ul {
+            color: #555;
+            line-height: 1.8;
+            padding-left: 20px;
+        }
+        
+        .actions {
+            margin-top: 30px;
+        }
+        
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1em;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            margin: 0 10px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+        
+        @media (max-width: 768px) {
+            .btn {
+                display: block;
+                margin: 10px 0;
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>⚠️ Oops!</h1>
+            <p>Something went wrong with your prediction</p>
+        </div>
+        
+        <div class="error-container">
+            <div class="error-icon">🚫</div>
+            
+            <div class="error-message">
+                <h3>Error Details</h3>
+                <p><strong>{{ error_message }}</strong></p>
+            </div>
+            
+            <div class="suggestions">
+                <h3>💡 What you can try:</h3>
+                <ul>
+                    <li>Check that all form fields are filled out correctly</li>
+                    <li>Ensure engine size is between 0.5L and 8.0L</li>
+                    <li>Make sure mileage is a positive number</li>
+                    <li>Verify that the year of manufacture is realistic</li>
+                    <li>Try selecting different manufacturer/model combinations</li>
+                    <li>Refresh the page and try again</li>
+                </ul>
+            </div>
+            
+            <div class="actions">
+                <a href="/" class="btn btn-primary">🏠 Go Back Home</a>
+                <button onclick="history.back()" class="btn btn-secondary">⬅️ Go Back</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Auto-redirect after 10 seconds if user doesn't take action
+        setTimeout(function() {
+            if (confirm('Would you like to go back to the home page?')) {
+                window.location.href = '/';
+            }
+        }, 10000);
+    </script>
+</body>
+</html>
